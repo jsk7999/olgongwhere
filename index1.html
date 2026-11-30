@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올공어디 · 올림픽공원 방문 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ═════════ 기본 ═════════ */
+:root {
+  --ink: #1a1a1a; --ink-2: #555; --ink-3: #6b6b6b;
+  --line: #e4e4e1; --line-2: #d6d6d3;
+  --bg-soft: #fafaf9; --bg-mute: #f6f6f4;
+  --radius: 8px; --mono: 'IBM Plex Mono', monospace;
+  --chat-w: 360px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: var(--ink); background: #fff; min-width: 1100px; }
+body.chat-open { padding-right: var(--chat-w); }
+button, input { font-family: inherit; color: inherit; }
+a { color: var(--ink); }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ═════════ 상단 바 ═════════ */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); background: #fff; }
+.brand { display: flex; align-items: baseline; gap: 12px; border: none; background: none; padding: 0; cursor: pointer; }
+.brand b { font-size: 16px; font-weight: 700; }
+.brand span { font-size: 13px; color: var(--ink-3); }
+.topbar-right { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--ink-2); }
+.link-btn { border: none; background: none; padding: 0; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.btn { height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--ink); border-radius: 6px; background: #fff; cursor: pointer; }
+.btn.solid { background: var(--ink); color: #fff; }
+.btn-lg { display: flex; align-items: center; justify-content: center; height: 48px; width: 100%; border: none; border-radius: 6px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; }
+.btn-lg:disabled { background: #bdbdba; cursor: default; }
+
+/* ═════════ 공통 요소 ═════════ */
+.eyebrow { margin: 0; font-size: 13px; color: var(--ink-3); letter-spacing: .04em; }
+.back { align-self: flex-start; border: none; background: none; padding: 0; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.back:hover { color: var(--ink); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; }
+.field small { font-weight: 400; color: var(--ink-3); }
+.field input { height: 48px; padding: 0 14px; font-size: 15px; border: 1px solid var(--line-2); border-radius: 6px; background: #fff; }
+.field input:focus { border-color: var(--ink); outline: none; }
+.field.invalid input { border: 2px solid var(--ink); }
+.field-msg { min-height: 18px; font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.field.invalid .field-msg { color: var(--ink); font-weight: 600; }
+.help, .caption { margin: 0; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+.notice { padding: 12px 14px; border-radius: 6px; background: var(--bg-mute); font-size: 13px; line-height: 1.6; }
+.notice.strong { background: var(--ink); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 17px; background: #fff; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.chip:hover { border-color: var(--ink); }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.map-box { position: relative; background: var(--bg-soft); border: 1px solid #eeeeeb; border-radius: var(--radius); overflow: hidden; }
+.map-box svg { width: 100%; height: auto; display: block; }
+.map-pad { padding: 24px; }
+
+/* ═════════ ① 시작 ═════════ */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); max-width: 1440px; margin: 0 auto; min-height: calc(100vh - 60px); }
+.split-left { padding: 48px 48px 48px 64px; display: flex; flex-direction: column; gap: 28px; }
+.split-right { padding: 48px 48px 48px 0; display: flex; flex-direction: column; gap: 12px; }
+.split h1 { margin: 10px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.home-left { padding-top: 72px; gap: 40px; }
+.home-left h1 { font-size: 36px; line-height: 1.3; margin: 12px 0; }
+.lead { margin: 0; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode { display: flex; flex-direction: column; gap: 28px; text-align: left; padding: 24px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #fff; cursor: pointer; }
+.mode:hover, .mode:focus-visible { border-color: var(--ink); outline: none; }
+.mode .key { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.mode .title { display: block; font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+.mode .desc { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.mode .go { font-size: 13px; font-weight: 500; }
+.inputs { display: flex; flex-direction: column; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+
+/* ═════════ ② A모드 ═════════ */
+.list-head { display: flex; justify-content: space-between; align-items: baseline; }
+.list-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.list-head h2 span { font-weight: 400; color: var(--ink-3); }
+.list-head small { font-size: 12px; color: var(--ink-3); }
+.events { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.event { width: 100%; display: flex; gap: 16px; align-items: flex-start; text-align: left; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; cursor: pointer; }
+.event:hover, .event:focus-visible { border-color: var(--ink); outline: none; }
+.event .t { flex: 0 0 88px; font-size: 14px; font-weight: 500; padding-top: 2px; }
+.event .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.event .name { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.event .meta { font-size: 13px; color: var(--ink-2); }
+.event .go { font-size: 13px; color: var(--ink-3); padding-top: 2px; }
+.empty { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px dashed #c4c4c1; border-radius: var(--radius); }
+.empty b { font-size: 16px; font-weight: 600; }
+.empty p { margin: 0; font-size: 13px; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--ink-2); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 14px; height: 10px; border: 1.5px solid var(--ink); }
+.legend i.off { border-color: #9a9a97; }
+svg [data-venue] { cursor: pointer; }
+svg [data-venue].dim { cursor: default; }
+svg [data-venue]:not(.dim):hover .shape, svg [data-venue].is-hover .shape { fill: #1a1a1a; }
+
+/* ═════════ ③ B모드 ═════════ */
+.pick-map { cursor: crosshair; }
+.toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 12px 18px; background: var(--ink); color: #fff; border-radius: 6px; font-size: 13px; white-space: nowrap; pointer-events: none; transition: opacity .2s; }
+.picked { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--bg-mute); border-radius: var(--radius); }
+.picked .k { font-size: 12px; color: var(--ink-3); }
+.picked .v { font-size: 17px; font-weight: 600; }
+.picked p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.search { height: 44px; padding: 0 14px; font-size: 15px; border: 1px solid var(--line-2); border-radius: 6px; width: 100%; }
+.search:focus { border-color: var(--ink); outline: none; }
+
+/* ═════════ ④ 결과 ═════════ */
+.condbar { position: sticky; top: 60px; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 32px; border-bottom: 1px solid var(--line); background: #fff; font-size: 13px; }
+.condbar .tag { padding: 4px 10px; border: 1px solid var(--ink); border-radius: 3px; font-weight: 500; }
+.condbar label { display: flex; align-items: center; gap: 8px; color: var(--ink-3); }
+.condbar input { height: 34px; padding: 0 8px; font-size: 13px; border: 1px solid var(--line-2); border-radius: 4px; color: var(--ink); }
+.condbar .base { color: var(--ink); }
+.condbar .base span { color: var(--ink-3); }
+.condbar .grow { margin-left: auto; }
+.result { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 0; max-width: 1440px; margin: 0 auto; }
+.result-map { padding: 24px 24px 32px 32px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 117px; align-self: start; }
+.result-panel { padding: 24px 32px 48px 8px; display: flex; flex-direction: column; min-width: 0; }
+.card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); }
+.card .k { font-size: 12px; color: var(--ink-3); }
+.card .name { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.card .meta { font-size: 13px; color: var(--ink-2); }
+.typechips { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px 0 10px; }
+.typechips .chip { height: 32px; padding: 0 12px; }
+.sec { padding: 16px 0; border-top: 1px solid #ececea; }
+.sec h3 svg { width: 18px; height: 18px; }
+.sec h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+.sec h3 .r { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+.sec ul { margin: 0; padding: 0; list-style: none; }
+.sec .row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border: none; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
+.sec .row:hover, .sec .row.sel { background: #f2f2f0; }
+.row .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.row .t { font-size: 14px; font-weight: 500; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.row .d { font-size: 12px; color: var(--ink-3); }
+.row .dist { font-family: var(--mono); font-size: 13px; }
+.badge { font-size: 11px; font-weight: 400; padding: 2px 7px; border: 1px solid #c4c4c1; border-radius: 3px; color: #444; white-space: nowrap; }
+.badge.dark { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.sec .none { padding: 2px 10px 6px; font-size: 13px; color: var(--ink-2); }
+.sec .note { padding: 4px 10px 0; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+.dl { margin: 0; padding: 0 10px; display: grid; grid-template-columns: 92px 1fr; gap: 7px 12px; font-size: 13px; }
+.dl dt { color: var(--ink-3); }
+.dl dd { margin: 0; }
+.park-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 10px 12px; }
+.park-head .n { font-size: 16px; font-weight: 600; }
+.park-head .s { font-size: 12px; color: var(--ink-3); }
+.crowd { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.crowd small { font-size: 11px; color: var(--ink-3); }
+.tooltip { position: absolute; transform: translate(-50%, calc(-100% - 40px)); padding: 9px 12px; background: #fff; border: 1px solid var(--ink); border-radius: 6px; font-size: 12px; line-height: 1.5; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.08); pointer-events: none; z-index: 2; }
+.tooltip b { font-weight: 600; }
+svg .mk { cursor: pointer; }
+svg .mk:hover .shape { stroke: #1a1a1a; stroke-width: 2.5; }
+svg .mk.blink { animation: blink .5s ease-in-out 3; }
+@keyframes blink { 50% { opacity: .15; } }
+
+/* ═════════ 챗봇 ═════════ */
+.chat { position: fixed; top: 60px; right: 0; bottom: 0; width: var(--chat-w); z-index: 30; display: flex; flex-direction: column; background: var(--bg-soft); border-left: 1px solid var(--line); }
+.chat-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); background: #fff; }
+.chat-head b { font-size: 14px; font-weight: 600; }
+.icon-btn { width: 32px; height: 32px; border: none; background: none; font-size: 20px; color: var(--ink-2); cursor: pointer; }
+.chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.msg-u { align-self: flex-end; max-width: 85%; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 10px 10px 2px 10px; font-size: 14px; line-height: 1.5; }
+.msg-b { align-self: flex-start; max-width: 96%; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px 10px 10px 2px; font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; }
+.msg-b h4 { margin: 4px 0 0; font-size: 12px; font-weight: 600; }
+.msg-b table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.msg-b th { text-align: left; font-weight: 500; color: var(--ink-3); padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.msg-b td { padding: 5px 4px; border-bottom: 1px solid #f0f0ee; vertical-align: top; }
+.msg-b .sub { font-size: 12px; color: var(--ink-3); }
+.chat-suggest { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px 16px 0; background: #fff; border-top: 1px solid var(--line); }
+.chat-suggest .chip { height: 30px; font-size: 12px; padding: 0 12px; }
+.chat-form { display: flex; gap: 8px; padding: 10px 16px 16px; background: #fff; }
+.chat-form input { flex: 1; height: 44px; padding: 0 12px; font-size: 14px; border: 1px solid var(--line-2); border-radius: 6px; }
+.chat-form input:focus { border-color: var(--ink); outline: none; }
+
+/* ═════════ 분실물 대화상자 ═════════ */
+dialog { border: 1px solid var(--ink); border-radius: var(--radius); padding: 24px; width: 360px; }
+dialog::backdrop { background: rgba(0,0,0,.25); }
+dialog h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button type="button" class="brand" id="brandBtn"><b>올공어디</b><span>올림픽공원 방문 안내</span></button>
+  <div class="topbar-right">
+    <span>공원 이용시간 05:00–22:00</span>
+    <button type="button" class="link-btn" id="lostBtn">분실물 안내</button>
+    <button type="button" class="btn" id="chatToggle">질문하기</button>
+  </div>
+</header>
+
+<!-- ═════════ ① 시작 ═════════ -->
+<main class="split" id="view-home">
+  <section class="split-left home-left">
+    <div>
+      <p class="eyebrow">STEP 1 / 2</p>
+      <h1>어떤 일로 오셨나요?</h1>
+      <p class="lead">방문 목적과 날짜를 고르면 가까운 화장실·매점·주차장과<br>출입문, 지하철 출구를 한 번에 정리해 드려요.</p>
+    </div>
+    <div class="modes">
+      <button type="button" class="mode" data-mode="A">
+        <span class="key">A</span>
+        <span><span class="title">공연 보러 왔어요</span><span class="desc">그날 열리는 공연을 고르면<br>공연장 기준으로 안내해요</span></span>
+        <span class="go">선택 →</span>
+      </button>
+      <button type="button" class="mode" data-mode="B">
+        <span class="key">B</span>
+        <span><span class="title">공원 둘러보러 왔어요</span><span class="desc">지도에서 위치를 찍거나<br>장소 이름으로 고를 수 있어요</span></span>
+        <span class="go">선택 →</span>
+      </button>
+    </div>
+    <div class="inputs">
+      <div class="fields">
+        <label class="field" id="dateField">
+          <span>방문 날짜 <small>(필수)</small></span>
+          <input type="date" id="dateInput" required>
+          <span class="field-msg" id="dateMsg"></span>
+        </label>
+        <label class="field">
+          <span>도착 예정 시간 <small>(선택)</small></span>
+          <input type="time" id="timeInput" step="600">
+          <span class="field-msg"></span>
+        </label>
+      </div>
+      <div class="notice hidden" id="homeNotice"></div>
+      <p class="help">시간을 입력하면 매점 운영 여부와 주차장 혼잡 가능성을 함께 확인해요. 22시 이후에는 평화의광장·만남의광장만 이용할 수 있어요.</p>
+    </div>
+  </section>
+  <aside class="split-right">
+    <div class="map-box map-pad"><svg id="homeMap" role="img" aria-label="올림픽공원 약도"></svg></div>
+    <p class="caption">약도는 위치 관계를 보여주기 위한 것으로 실제 축척·모양과 다를 수 있어요.</p>
+  </aside>
+</main>
+
+<!-- ═════════ ② A모드: 공연 선택 ═════════ -->
+<main class="split hidden" id="view-a">
+  <section class="split-left">
+    <div>
+      <button type="button" class="back" data-go="home">← 처음으로</button>
+      <p class="eyebrow" style="margin-top:20px">A · 공연 보러 왔어요 · STEP 2 / 2</p>
+      <h1>관람할 공연을 골라 주세요</h1>
+    </div>
+    <div class="fields">
+      <label class="field"><span>날짜</span><input type="date" id="aDate"></label>
+      <label class="field"><span>도착 예정 시간 <small>(선택)</small></span><input type="time" id="aTime" step="600"></label>
+    </div>
+    <div class="notice hidden" id="aNotice"></div>
+    <div class="list-head"><h2 id="aListTitle"></h2><small>공원 홈페이지 공연 일정 기준</small></div>
+    <ul class="events" id="aEvents"></ul>
+    <div class="empty hidden" id="aEmpty">
+      <b>이 날짜에는 공연이 없어요</b>
+      <p>공연장을 직접 골라도 같은 안내를 받을 수 있어요.</p>
+      <div class="chips" id="aVenueChips"></div>
+    </div>
+  </section>
+  <aside class="split-right">
+    <div class="legend"><span><i></i>공연 있음</span><span><i class="off"></i>공연 없음</span></div>
+    <div class="map-box map-pad"><svg id="aMap" role="img" aria-label="공연장 위치 약도"></svg></div>
+    <p class="caption" id="aMapCaption"></p>
+  </aside>
+</main>
+
+<!-- ═════════ ③ B모드: 장소 선택 ═════════ -->
+<main class="split hidden" id="view-b">
+  <section class="split-left">
+    <div>
+      <button type="button" class="back" data-go="home">← 처음으로</button>
+      <p class="eyebrow" style="margin-top:20px">B · 공원 둘러보러 왔어요 · STEP 2 / 2</p>
+      <h1>어디를 기준으로 볼까요?</h1>
+    </div>
+    <div class="fields">
+      <label class="field"><span>날짜</span><input type="date" id="bDate"></label>
+      <label class="field"><span>도착 예정 시간 <small>(선택)</small></span><input type="time" id="bTime" step="600"></label>
+    </div>
+    <div class="notice hidden" id="bNotice"></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <label class="field"><span>장소 이름으로 찾기</span><input type="search" class="search" id="bSearch" placeholder="예: 장미광장"></label>
+      <div class="chips" id="bPlaces"></div>
+    </div>
+    <div class="picked">
+      <div style="display:flex;flex-direction:column;gap:4px"><span class="k">선택한 위치</span><span class="v" id="bPickedName">아직 고르지 않았어요</span></div>
+      <p id="bPickedDesc">지도에서 위치를 누르거나 위에서 장소를 골라 주세요.</p>
+      <button type="button" class="btn-lg" id="bGo" disabled>이 위치로 안내 받기</button>
+    </div>
+  </section>
+  <aside class="split-right">
+    <div class="map-box map-pad">
+      <svg id="bMap" class="pick-map" role="img" aria-label="위치를 고르는 약도. 누른 곳에 핀이 놓여요"></svg>
+      <div class="toast hidden" id="bToast" role="status">올림픽공원 안의 장소를 선택해 주세요</div>
+    </div>
+    <p class="caption">지도를 다시 누르면 핀이 그 위치로 옮겨져요.</p>
+  </aside>
+</main>
+
+<!-- ═════════ ④ 결과 ═════════ -->
+<div class="hidden" id="view-result">
+  <div class="condbar">
+    <span class="tag" id="rMode"></span>
+    <label>날짜 <input type="date" id="rDate"></label>
+    <label>시간 <input type="time" id="rTime" step="600"></label>
+    <span class="base" id="rBase"></span>
+    <button type="button" class="btn grow" id="rChangeBase"></button>
+  </div>
+  <main class="result">
+    <section class="result-map">
+      <div class="notice strong hidden" id="rNotice"></div>
+      <div class="map-box" id="rMapBox">
+        <svg id="rMap" role="img" aria-label="기준 위치와 주변 시설 약도"></svg>
+        <div class="tooltip hidden" id="rTip"></div>
+      </div>
+      <div class="legend" id="rLegend"></div>
+      <p class="caption">시설 위치는 2021년 공공데이터 기준이며 거리는 직선거리예요. 목록을 누르면 지도에서 위치가 깜빡여요.</p>
+    </section>
+    <section class="result-panel" id="rPanel"></section>
+  </main>
+</div>
+
+<!-- ═════════ 챗봇 ═════════ -->
+<aside class="chat hidden" id="chat" aria-label="질문하기">
+  <div class="chat-head"><b>질문하기</b><button type="button" class="icon-btn" id="chatClose" aria-label="챗봇 닫기">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-suggest" id="chatSuggest"></div>
+  <form class="chat-form" id="chatForm">
+    <label class="sr-only" for="chatInput">질문 입력</label>
+    <input type="text" id="chatInput" placeholder="예: 내일 저녁 7시 KSPO DOME 근처 화장실" autocomplete="off">
+    <button type="submit" class="btn solid" style="height:44px">보내기</button>
+  </form>
+</aside>
+
+<dialog id="lostDialog">
+  <h2>분실물 문의</h2>
+  <dl class="dl" id="lostList" style="padding:0;grid-template-columns:1fr auto"></dl>
+  <p class="help" style="margin-top:12px">홈페이지 유실물센터에서도 확인할 수 있어요.</p>
+  <form method="dialog" style="margin-top:16px;display:flex;justify-content:flex-end"><button class="btn">닫기</button></form>
+</dialog>
+
+<script>
+'use strict';
+/* ══════════════════════════════════════════════════════════════
+   1. 데이터 — CSV에서 옮긴 값 (수정 시 이 영역만 바꾸면 됨)
+   ══════════════════════════════════════════════════════════════ */
+
+// venues.csv
+const VENUES = [
+  { id: 'V01', name: 'KSPO DOME',            lat: 37.5192727,  lng: 127.1270165, gate: '동2문, 북2문', subway: '올림픽공원역 3·4번 출구', parking: 'P5' },
+  { id: 'V02', name: '티켓링크 라이브 아레나', lat: 37.5177026,  lng: 127.126494,  gate: '동2문, 남2문', subway: '올림픽공원역 3·4번 출구', parking: 'P6' },
+  { id: 'V03', name: '올림픽홀',              lat: 37.5151544,  lng: 127.1270991, gate: '남1문, 동2문', subway: '올림픽공원역 3번 출구', parking: 'P2' },
+  { id: 'V04', name: '뮤즈라이브',            lat: 37.5151544,  lng: 127.1270991, gate: '남1문, 동2문', subway: '올림픽공원역 3번 출구', parking: 'P2' },
+  { id: 'V05', name: '우리금융아트홀',        lat: 37.5174665,  lng: 127.1250231, gate: '남1문, 남2문', subway: '올림픽공원역 3번, 방이역 4번 출구', parking: 'P7' },
+  { id: 'V06', name: 'K-아트홀',              lat: 37.51349106, lng: 127.1267001, gate: '남1문', subway: '올림픽공원역 3번 출구', parking: 'P1' },
+  { id: 'V07', name: '88호수수변무대',        lat: 37.5206117,  lng: 127.125612,  gate: '남3문, 남2문', subway: '몽촌토성역 1번, 한성백제역 2번 출구', parking: 'P4' },
+  { id: 'V08', name: '몽촌해자 수변무대',     lat: 37.5197938,  lng: 127.1165409, gate: '서2문, 남4문', subway: '몽촌토성역 1번, 한성백제역 2번 출구', parking: 'P9' },
+  { id: 'V09', name: '만남의광장',            lat: 37.5168896,  lng: 127.1295476, gate: '동2문', subway: '올림픽공원역 3·4번 출구', parking: 'P5' },
+];
+
+// events_202611.csv (시작일 ≤ 날짜 ≤ 종료일 인 공연을 보여줌)
+const EVENTS = [
+  {"id": "5136", "name": "최현우 30주년 기념 공연 - LEGACY", "start": "2026-11-28", "end": "2027-01-03", "time": "수목금 19시 30분 / 토 15시, 19시 / 일 14시 (일자별 공연 시간 변동 있으며, 상세페이지 참고 부탁드립니다. )", "venue": "V05", "place": "올림픽공원 우리금융아트홀", "run": "120분", "link": "https://tickets.interpark.com/goods/26007874"},
+  {"id": "5159", "name": "[서울] 2026 조용필 ＆ 위대한탄생 콘서트", "start": "2026-11-27", "end": "2026-11-29", "time": "2026년 11월 27일(금) 오후 7시 2026년 11월 28일(토) 오후 6시 2026년 11월 29일(일) 오후 5시", "venue": "V01", "place": "KSPO DOME", "run": "총 130분", "link": "https://ticket.yes24.com/Special/60153"},
+  {"id": "5168", "name": "2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울", "start": "2026-11-27", "end": "2026-11-29", "time": "2026년 11월 27일(금) 8PM / 2026년 11월 28일(토) 6PM / 2026년 11월 29일(일) 5PM", "venue": "V03", "place": "올림픽홀", "run": "", "link": "https://nol.yanolja.com/ticket/products/26013810"},
+  {"id": "5158", "name": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL", "start": "2026-11-21", "end": "2026-11-22", "time": "2026.11.21.(SAT) 6PM 2026.11.22.(SUN) 5PM", "venue": "V01", "place": "KSPO DOME", "run": "", "link": "https://nol.yanolja.com/ticket/products/26013078"},
+  {"id": "5167", "name": "2026 CRAVITY CONCERT 〈SONOROUS〉 in Seoul", "start": "2026-11-14", "end": "2026-11-15", "time": "2026년 11월 14일(토) ~ 11월 15(일) 토 오후 6시 / 일 오후 4시", "venue": "V03", "place": "올림픽홀", "run": "", "link": "https://ticket.melon.com/performance/index.htm?prodId=213892"},
+  {"id": "5165", "name": "TOMORROW X TOGETHER WORLD TOUR 〈STEAL THE WIND〉 IN SEOUL", "start": "2026-11-13", "end": "2026-11-15", "time": "11월 13일 금 7PM(KST) 11월 14일 토 6PM(KST) 1월 15일 일 5PM(KST)", "venue": "V01", "place": "KSPO DOME", "run": "", "link": "https://nol.yanolja.com/ticket/products/26013161"},
+  {"id": "5166", "name": "2026 박재정 콘서트 - 기록", "start": "2026-11-07", "end": "2026-11-08", "time": "2026년 11월 7일(토) 18:00 / 2026년 11월 8일(금) 17:00", "venue": "V03", "place": "올림픽홀", "run": "150분", "link": "https://nol.yanolja.com/ticket/products/26014081"},
+  {"id": "5169", "name": "코리아발레스타즈 호두까기인형", "start": "2026-11-07", "end": "2026-11-08", "time": "11월 7일(토) 16시 / 11월 8일(일) 16시", "venue": "V05", "place": "올림픽공원 우리금융아트홀", "run": "120분 (인터미션 20분 포함)", "link": "https://nol.yanolja.com/ticket/products/26013665"},
+  {"id": "5157", "name": "EXO PLANET #6 - EXhOrizon [dot] -", "start": "2026-11-06", "end": "2026-11-08", "time": "금 오후 7시 / 토 오후 6시 / 일 오후 5시", "venue": "V01", "place": "KSPO DOME", "run": "", "link": "https://ticket.melon.com/performance/index.htm?prodId=213773"},
+  {"id": "5164", "name": "2026 WOODZ WORLD TOUR Archive. 1 : Completed", "start": "2026-10-31", "end": "2026-11-01", "time": "토 오후 6시 / 일 오후 5시", "venue": "V01", "place": "KSPO DOME", "run": "120분", "link": "https://ticket.melon.com/performance/index.htm?prodId=213923"},
+  {"id": "5156", "name": "2026 ONEW CONCERT [ONEW THE LIVE : Q] IN SEOUL", "start": "2026-10-30", "end": "2026-11-01", "time": "금 오후 7시 28분 / 토 오후 5시 / 일 오후 4시", "venue": "V03", "place": "올림픽홀", "run": "", "link": "https://ticket.melon.com/performance/index.htm?prodId=213873"},
+  {"id": "5155", "name": "2026 심규선 단독 콘서트［SANCTUARY］", "start": "2026-10-24", "end": "2026-11-01", "time": "2026년 10월 24일 토요일 오후 6시 2026년 10월 25일 일요일 오후 5시 2026년 10월 31일 토요일 오후 6시 2026년 11월 1일 일요일 오후 5시", "venue": "V05", "place": "올림픽공원 우리금융아트홀", "run": "150분 (인터미션 15분 포함)", "link": "https://nol.yanolja.com/ticket/products/26013062"},
+];
+
+// facilities.csv — [ID, 종류, 세부종류, 위치, 상세위치, 위도, 경도, 이용구분, 운영시작, 운영종료, 메모]
+const FACILITIES = [
+  ["F004", "자판기", "자판기", "올림픽홀(뮤즈라이브)", "ticket box 근처", 37.5153881, 127.1271355, "공용", null, null, ""],
+  ["F006", "화장실", "화장실", "실내테니스장", "실내 테니스장 근처", 37.5140784, 127.1276414, "공용", null, null, ""],
+  ["F010", "자판기", "자판기", "장미광장", "광장 근처", 37.5127856, 127.1270319, "공용", null, null, ""],
+  ["F012", "자판기", "자판기", "우리금융아트홀(올림픽역도경기장)", "아트홀 근처", 37.5174938, 127.1250809, "공용", null, null, ""],
+  ["F015", "자판기", "자판기", "88마당", "놀이시설 앞", 37.5179882, 127.1236325, "공용", null, null, ""],
+  ["F017", "화장실", "화장실", "88마당", "야생화학습장 가는길", 37.5187798, 127.1234518, "공용", null, null, ""],
+  ["F022", "자판기", "자판기", "SK핸드볼경기장(올림픽펜싱경기장)", "2-3게이트 앞", 37.5178975, 127.1263875, "공용", null, null, ""],
+  ["F023", "매점", "간이편의점", "SK핸드볼경기장(올림픽펜싱경기장)", "2-4게이트 앞", 37.5179797, 127.1266158, "공용", 8, 22, "본점(핸드볼경기장 앞) 추정 "],
+  ["F026", "매점", "식음료판매점", "SK핸드볼경기장(올림픽펜싱경기장)", "2-4게이트앞", 37.5177414, 127.1268482, "공용", 8, 22, "본점(핸드볼경기장 앞) 추정"],
+  ["F029", "음수대", "음수대", "조각공원", "", 37.516695, 127.1208994, "공용", null, null, ""],
+  ["F031", "자판기", "자판기", "소마미술관", "도보산책로 근처", 37.5168912, 127.1193739, "공용", null, null, ""],
+  ["F035", "자판기", "자판기", "평화의 광장", "어린이놀이터 부근", 37.5178446, 127.1172013, "공용", null, null, ""],
+  ["F038", "화장실", "화장실", "평화의 광장", "스포츠360플레이 옆", 37.5179041, 127.1169116, "공용", null, null, ""],
+  ["F044", "자판기", "자판기", "88마당", "체조경기장2-2게이트 방향", 37.5189825, 127.1262702, "공용", null, null, ""],
+  ["F052", "매점", "식음료판매점", "88마당", "우리금융아트홀 방향", 37.5177151, 127.1249016, "공용", 10, 18, "옥외 매점 기준(FAQ 19030), 탄력 운영, 영업일 유동적"],
+  ["F053", "매점", "간이편의점", "88마당", "우리금융아트홀 방향", 37.5177143, 127.1248472, "공용", 10, 18, "옥외 매점 기준(FAQ 19030), 탄력 운영"],
+  ["F055", "자판기", "자판기", "올림픽수영경기장", "", 37.519968, 127.126092, "공용", null, null, ""],
+  ["F057", "화장실", "화장실", "KSPO DOME(올림픽 체조경기장)", "2-1 게이트 내부", 37.5186663, 127.1271037, "공연장내부", null, null, "여자화장실"],
+  ["F061", "화장실", "화장실", "KSPO DOME(올림픽 체조경기장)", "2-3게이트 내부", 37.5195981, 127.1267815, "공연장내부", null, null, "여자화장실"],
+  ["F067", "매점", "간이편의점", "88호수수변무대", "", 37.5206051, 127.12561, "공용", 10, 18, "옥외 매점 기준(FAQ 19030), 탄력 운영, 영업일 유동적"],
+  ["F069", "화장실", "화장실", "88마당", "수영장 방향", 37.5202267, 127.1257545, "공용", null, null, ""],
+  ["F076", "화장실", "화장실", "까치다리", "북2문 부근", 37.5226064, 127.1269152, "공용", null, null, ""],
+  ["F077", "자판기", "자판기", "까치다리", "북2문 부근", 37.5225697, 127.126816, "공용", null, null, ""],
+  ["F079", "음수대", "음수대", "까치다리", "북2문 부근", 37.5225617, 127.1267791, "공용", null, null, ""],
+  ["F083", "자판기", "자판기", "백제집자리전시관", "", 37.5210939, 127.124339, "공용", null, null, ""],
+  ["F084", "매점", "간이편의점", "백제집자리전시관", "", 37.5207155, 127.1253049, "공용", 10, 18, "옥외 매점 기준(FAQ 19030), 탄력 운영"],
+  ["F088", "화장실", "화장실", "88마당", "수영경기장 근처", 37.5202725, 127.1261166, "공용", null, null, ""],
+  ["F095", "자판기", "자판기", "국민체력100 대표체력인증센터", "출입문 앞", 37.5177839, 127.1281789, "공용", null, null, ""],
+  ["F099", "화장실", "화장실", "만남의광장", "제일제면소 건물 뒤쪽", 37.5169364, 127.1282781, "공용", null, null, ""],
+  ["F101", "자판기", "자판기", "만남의광장", "안내센터 앞", 37.5170125, 127.1291294, "공용", null, null, ""],
+  ["F102", "자판기", "자판기", "3대3농구장", "", 37.5161086, 127.1283314, "공용", null, null, ""],
+  ["F105", "매점", "간이편의점", "만남의광장", "", 37.5164029, 127.1300162, "공용", null, null, "데이터는 '상시 영업',운영시간 확인 필요"],
+  ["F109", "음수대", "음수대", "만남의광장", "", 37.5171991, 127.1296685, "공용", null, null, ""],
+  ["F112", "자판기", "자판기", "가족놀이동산", "", 37.5230441, 127.1223323, "공용", null, null, ""],
+  ["F115", "자판기", "자판기", "가족놀이동산", "", 37.5236514, 127.123316, "공용", null, null, ""],
+  ["F117", "화장실", "화장실", "가족놀이동산", "", 37.5243715, 127.1232678, "공용", null, null, ""],
+  ["F119", "음수대", "음수대", "몽촌역사관", "정문 앞", 37.5241181, 127.1238434, "공용", null, null, ""],
+  ["F121", "음수대", "음수대", "청룡교", "북2문 앞", 37.5225958, 127.1267617, "공용", null, null, ""],
+  ["F122", "자판기", "자판기", "청룡교", "북2문 앞", 37.5225958, 127.1267617, "공용", null, null, ""],
+  ["F123", "화장실", "화장실", "청룡교", "북2문 앞", 37.5225958, 127.1267617, "공용", null, null, ""],
+  ["F128", "자판기", "자판기", "곰말다리", "", 37.5213242, 127.1179141, "공용", null, null, ""],
+  ["F130", "자판기", "자판기", "나홀로나무", "", 37.5225168, 127.1190456, "공용", null, null, ""],
+  ["F134", "화장실", "화장실", "한성백제박물관", "남2문 옆", 37.5149914, 127.1222438, "공용", null, null, ""],
+  ["F135", "화장실", "화장실", "지구촌공원", "", 37.5169343, 127.1213158, "공용", null, null, ""],
+  ["F138", "음수대", "음수대", "야생화학습장", "배드민턴장", 37.5177898, 127.121585, "공용", null, null, ""],
+  ["F140", "자판기", "자판기", "야생화학습장", "몽촌토성 진입로 앞", 37.5185001, 127.1212454, "공용", null, null, ""],
+  ["F142", "자판기", "자판기", "곰말다리", "", 37.5212284, 127.1177776, "공용", null, null, ""],
+  ["F148", "화장실", "화장실", "물레방아", "백제학연구소 부근", 37.5172797, 127.1201507, "공용", null, null, ""],
+  ["F154", "매점", "간이편의점", "평화의 광장", "sports 360 부근", 37.5181203, 127.1170219, "공용", 10, 18, "옥외 매점 기준(FAQ 19030), 탄력 운영"],
+  ["F156", "화장실", "화장실", "평화의 광장", "career center 뒤", 37.5192229, 127.1160302, "공용", null, null, ""],
+  ["F158", "자판기", "자판기", "몽촌해자", "놀이터 맞은편", 37.5195321, 127.1163949, "공용", null, null, ""],
+  ["F159", "음수대", "음수대", "몽촌해자", "체육진흥공단 본사 부근", 37.5200366, 127.1165565, "공용", null, null, ""],
+];
+
+// parking_zones.csv
+const PARKING = [
+  {"id": "P1", "name": "P1 주차장", "lat": 37.51507957, "lng": 127.1241182, "desc": "K-아트홀·남1문 쪽"},
+  {"id": "P2", "name": "P2 주차장", "lat": 37.516874, "lng": 127.1270067, "desc": "핸드볼경기장 남쪽, 올림픽테니스경기장 서쪽"},
+  {"id": "P4", "name": "P4 주차장", "lat": 37.52208203, "lng": 127.1267882, "desc": "올림픽수영장 앞"},
+  {"id": "P5", "name": "P5 주차장", "lat": 37.51878726, "lng": 127.1282712, "desc": "KSPO DOME 동쪽 정면"},
+  {"id": "P6", "name": "P6 주차장", "lat": 37.5177, "lng": 127.1271, "desc": "티켓링크 라이브 아레나 정면"},
+  {"id": "P7", "name": "P7 주차장", "lat": 37.51661486, "lng": 127.1258378, "desc": "우리금융아트홀 남동쪽, 남2문 진입로"},
+  {"id": "P8", "name": "P8 주차장(남4문)", "lat": 37.51699785, "lng": 127.1161026, "desc": "평화의광장 남쪽, 남4문"},
+  {"id": "S3", "name": "남3문 주차장(소마미술관)", "lat": 37.5161296, "lng": 127.1184982, "desc": "소마미술관 남쪽, 남3문"},
+  {"id": "P9", "name": "P9 주차장", "lat": 37.51952155, "lng": 127.11518687, "desc": "공원 서쪽 끝, 평화의광장·몽촌토성역 쪽"},
+  {"id": "P11", "name": "P11 주차장", "lat": 37.51618, "lng": 127.12888, "desc": "올림픽테니스경기장 앞 (팀원 확인 좌표)"},
+  {"id": "P10", "name": "P10 주차장", "lat": 37.52156, "lng": 127.11606, "desc": "팀원 확인 좌표"},
+];
+
+// dictionary.csv — [표현, 종류, 값]
+const DICTIONARY = [
+  ["KSPO DOME", "공연장", "V01"],
+  ["케이스포돔", "공연장", "V01"],
+  ["체조경기장", "공연장", "V01"],
+  ["올림픽체조경기장", "공연장", "V01"],
+  ["티켓링크 라이브 아레나", "공연장", "V02"],
+  ["라이브아레나", "공연장", "V02"],
+  ["SK핸드볼경기장", "공연장", "V02"],
+  ["핸드볼경기장", "공연장", "V02"],
+  ["펜싱경기장", "공연장", "V02"],
+  ["올림픽홀", "공연장", "V03"],
+  ["뮤즈라이브", "공연장", "V04"],
+  ["뮤즈 라이브", "공연장", "V04"],
+  ["우리금융아트홀", "공연장", "V05"],
+  ["아트홀", "공연장", "V05"],
+  ["역도경기장", "공연장", "V05"],
+  ["K-아트홀", "공연장", "V06"],
+  ["케이아트홀", "공연장", "V06"],
+  ["K아트홀", "공연장", "V06"],
+  ["88호수수변무대", "공연장", "V07"],
+  ["88호수 수변무대", "공연장", "V07"],
+  ["몽촌해자 수변무대", "공연장", "V08"],
+  ["몽촌해자", "공연장", "V08"],
+  ["만남의광장", "공연장", "V09"],
+  ["만남의 광장", "공연장", "V09"],
+  ["화장실", "필요", "화장실"],
+  ["여자화장실", "필요", "화장실"],
+  ["남자화장실", "필요", "화장실"],
+  ["toilet", "필요", "화장실"],
+  ["restroom", "필요", "화장실"],
+  ["볼일", "필요", "화장실"],
+  ["매점", "필요", "매점"],
+  ["편의점", "필요", "매점"],
+  ["먹을거", "필요", "매점"],
+  ["먹을 거", "필요", "매점"],
+  ["간식", "필요", "매점"],
+  ["음료", "필요", "매점"],
+  ["식음료", "필요", "매점"],
+  ["CU", "필요", "매점"],
+  ["음수대", "필요", "음수대"],
+  ["물 마실", "필요", "음수대"],
+  ["식수", "필요", "음수대"],
+  ["정수기", "필요", "음수대"],
+  ["자판기", "필요", "자판기"],
+  ["음료자판기", "필요", "자판기"],
+  ["주차", "필요", "주차"],
+  ["주차장", "필요", "주차"],
+  ["차 댈", "필요", "주차"],
+  ["차댈", "필요", "주차"],
+  ["자리", "필요", "주차"],
+  ["parking", "필요", "주차"],
+  ["지하철", "필요", "지하철"],
+  ["지하철역", "필요", "지하철"],
+  ["출구", "필요", "지하철"],
+  ["대중교통", "필요", "지하철"],
+  ["분실", "필요", "분실물"],
+  ["잃어버", "필요", "분실물"],
+  ["유실물", "필요", "분실물"],
+  ["분실물", "필요", "분실물"],
+  ["P1", "주차장", "P1"],
+  ["P2", "주차장", "P2"],
+  ["P4", "주차장", "P4"],
+  ["P5", "주차장", "P5"],
+  ["P6", "주차장", "P6"],
+  ["P7", "주차장", "P7"],
+  ["P8", "주차장", "P8"],
+  ["S3", "주차장", "S3"],
+  ["P9", "주차장", "P9"],
+  ["P11", "주차장", "P11"],
+  ["P10", "주차장", "P10"],
+];
+
+// crowd_level.csv 집계: "주차장|주말(we)/평일(wd)|시간대(am <12, pm 12–17, eve 17~, all)" → [평균 혼잡도점수(1 원활~3 만차), 기록 수]
+const CROWD = {"ALL|wd|all":[1.61,119],"ALL|wd|am":[1.51,45],"ALL|wd|eve":[1.29,7],"ALL|wd|pm":[1.72,67],"ALL|we|all":[2.22,560],"ALL|we|am":[1.96,165],"ALL|we|eve":[1.51,81],"ALL|we|pm":[2.54,314],"P1|wd|all":[1.24,25],"P1|wd|am":[1.15,13],"P1|wd|eve":[2.0,2],"P1|wd|pm":[1.2,10],"P1|we|all":[2.03,108],"P1|we|am":[1.36,22],"P1|we|eve":[1.54,13],"P1|we|pm":[2.32,73],"P10|wd|all":[1.67,6],"P10|wd|am":[1.5,2],"P10|wd|eve":[1.0,1],"P10|wd|pm":[2.0,3],"P10|we|all":[2.23,26],"P10|we|am":[2.4,5],"P10|we|eve":[1.43,7],"P10|we|pm":[2.57,14],"P11|wd|all":[1.89,9],"P11|wd|am":[1.75,4],"P11|wd|pm":[2.0,5],"P11|we|all":[2.38,50],"P11|we|am":[2.2,15],"P11|we|eve":[1.5,8],"P11|we|pm":[2.74,27],"P2|wd|all":[1.33,12],"P2|wd|am":[1.33,6],"P2|wd|pm":[1.33,6],"P2|we|all":[2.01,68],"P2|we|am":[1.37,19],"P2|we|eve":[1.44,9],"P2|we|pm":[2.45,40],"P4|wd|all":[2.07,14],"P4|wd|am":[2.25,4],"P4|wd|eve":[1.0,1],"P4|wd|pm":[2.11,9],"P4|we|all":[2.27,59],"P4|we|am":[2.41,22],"P4|we|eve":[1.5,8],"P4|we|pm":[2.38,29],"P5|wd|all":[2.0,12],"P5|wd|am":[2.5,2],"P5|wd|eve":[1.0,1],"P5|wd|pm":[2.0,9],"P5|we|all":[2.35,60],"P5|we|am":[2.33,21],"P5|we|eve":[2.0,5],"P5|we|pm":[2.41,34],"P6|wd|all":[1.75,12],"P6|wd|am":[2.0,4],"P6|wd|pm":[1.62,8],"P6|we|all":[2.3,69],"P6|we|am":[2.05,22],"P6|we|eve":[1.6,10],"P6|we|pm":[2.65,37],"P7|wd|all":[1.17,6],"P7|wd|am":[1.0,2],"P7|wd|pm":[1.25,4],"P7|we|all":[2.17,35],"P7|we|am":[1.71,14],"P7|we|eve":[1.0,4],"P7|we|pm":[2.82,17],"P8|wd|all":[1.6,10],"P8|wd|am":[1.33,3],"P8|wd|eve":[1.0,1],"P8|wd|pm":[1.83,6],"P8|we|all":[2.36,50],"P8|we|am":[2.12,16],"P8|we|eve":[1.56,9],"P8|we|pm":[2.8,25],"P9|wd|all":[1.62,13],"P9|wd|am":[1.4,5],"P9|wd|eve":[1.0,1],"P9|wd|pm":[1.86,7],"P9|we|all":[2.31,35],"P9|we|am":[2.0,9],"P9|we|eve":[1.38,8],"P9|we|pm":[2.89,18]};
+
+// B모드 장소 목록 — 좌표는 facilities.csv에서 같은 장소 시설들의 평균(또는 대표 시설) 위치
+const PLACES = [
+  { name: '88마당',         lat: 37.518811, lng: 127.124996 },
+  { name: '평화의광장',     lat: 37.518273, lng: 127.116791 },
+  { name: '만남의광장',     lat: 37.5168896, lng: 127.1295476 },
+  { name: '장미광장',       lat: 37.5127856, lng: 127.1270319 },
+  { name: '몽촌토성',       lat: 37.5196,   lng: 127.1205 },
+  { name: '88호수',         lat: 37.5212,   lng: 127.1249 },
+  { name: '야생화학습장',   lat: 37.518145, lng: 127.121415 },
+  { name: '한성백제박물관', lat: 37.5149914, lng: 127.1222438 },
+  { name: '소마미술관',     lat: 37.5168912, lng: 127.1193739 },
+  { name: '가족놀이동산',   lat: 37.523689, lng: 127.122972 },
+  { name: '조각공원',       lat: 37.516695, lng: 127.1208994 },
+  { name: '몽촌역사관',     lat: 37.5241181, lng: 127.1238434 },
+];
+
+// rules.csv
+const RULES = {
+  parkOpen: 5, parkClose: 22,           // R01
+  lateZones: '평화의광장·만남의광장',   // R02 (24시까지)
+  carOpen: 6, carClose: 22,             // R03
+  outdoorStore: [10, 18],               // R04
+  mainStore: [8, 22],                   // R05
+  fee: '10분당 600원',                  // R06
+  bufferMin: 60,                        // R10
+  lostFound: [['평화의광장 안내센터', '02-2180-3564~5'], ['만남의광장 안내센터', '02-2180-3566']], // R15·R16
+  womenToilet: '여성 관객이 많은 공연은 일부 남자화장실을 여자화장실로 임시 전환하기도 해요.', // R18
+};
+const RADIUS = 300;                       // 시설 검색 반경(m)
+const FEW_RECORDS = ['P7', 'P10'];        // 혼잡 기록 부족으로 표시할 주차장
+const TYPES = ['화장실', '매점', '음수대', '자판기'];
+
+/* ══════════════════════════════════════════════════════════════
+   2. 상태
+   ══════════════════════════════════════════════════════════════ */
+const state = {
+  view: 'home',
+  mode: null,          // 'A' 공연 | 'B' 공원
+  date: '',            // YYYY-MM-DD
+  time: '',            // HH:MM | ''
+  eventId: null,       // A모드 선택 공연
+  venueId: null,       // A모드 기준 공연장
+  point: null,         // B모드 기준 위치 {lat, lng, name}
+  filter: '전체',      // 결과 화면 종류 칩
+  includeInside: false,// 공연장 내부 화장실 포함 여부 (챗봇에서 "안에서" 등으로 요청 시)
+  selected: null,      // 강조된 시설 ID
+};
+const chatHistory = [];
+
+/* ══════════════════════════════════════════════════════════════
+   3. 계산 — 거리, 시설 검색, 매점 상태, 주차 혼잡
+   ══════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DAY = ['일', '월', '화', '수', '목', '금', '토'];
+const pad = n => String(n).padStart(2, '0');
+const venueById = id => VENUES.find(v => v.id === id);
+const parkById = id => PARKING.find(p => p.id === id);
+const fac = FACILITIES.map(([id, type, sub, loc, detail, lat, lng, use, open, close, memo]) => ({ id, type, sub, loc, detail, lat, lng, use, open, close, memo }));
+const facById = id => fac.find(f => f.id === id);
+
+function distM(a, b) {                    // 두 좌표 사이 직선거리(m)
+  const R = 6371000, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function todayISO() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function addDays(iso, n) { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function describeDate(iso) {
+  const d = new Date(iso + 'T00:00:00'), day = d.getDay();
+  return { label: `${d.getMonth() + 1}월 ${d.getDate()}일 (${DAY[day]})`, short: `${d.getMonth() + 1}.${d.getDate()} (${DAY[day]})`, weekend: day === 0 || day === 6 };
+}
+const hourOf = t => (t ? Number(t.slice(0, 2)) + Number(t.slice(3, 5)) / 60 : null);
+
+function timeNotice(t) {                  // 공원 이용시간 밖 안내
+  const h = hourOf(t);
+  if (h === null) return '';
+  if (h < RULES.parkOpen) return `공원 이용시간(05:00–22:00) 밖이에요. 이 시간에는 출입과 시설 이용이 제한될 수 있어요.`;
+  if (h >= RULES.parkClose) return `22시 이후에는 ${RULES.lateZones}만 이용할 수 있어요 (24시까지).`;
+  return '';
+}
+
+// 매점 운영 정보 — 본점(핸드볼경기장 앞)은 08~22시 '추정', 옥외 매점은 10~18시, 시간 정보가 없으면 '확인 필요'
+function storeInfo(f) {
+  if (f.memo.includes('본점')) return { hours: RULES.mainStore, tag: '본점 추정 08–22시' };
+  if (f.open !== null) return { hours: [f.open, f.close], tag: `옥외 ${pad(f.open)}–${f.close}시` };
+  return { hours: null, tag: '운영시간 확인 필요' };
+}
+function storeStatus(f, hour) {           // { tags: [...], closed: bool }
+  const info = storeInfo(f);
+  if (!info.hours) return { tags: [info.tag], closed: false };
+  if (hour === null) return { tags: [info.tag], closed: false };
+  const open = hour >= info.hours[0] && hour < info.hours[1];
+  if (!open) return { tags: [], closed: true };         // 닫힌 매점은 목록에서 뺌(폐점 처리)
+  return { tags: info.tag.startsWith('본점') ? [info.tag, '운영 중'] : [`운영 중 · ~${info.hours[1]}시`], closed: false };
+}
+
+// 기준 위치에서 종류별 가까운 시설 — 300m 안 최대 3곳, 없으면 가장 가까운 1곳
+function findNearby(base, type, { hour = null, includeInside = false } = {}) {
+  let list = fac.filter(f => f.type === type && (includeInside || f.use === '공용'));
+  list = list.map(f => ({ f, d: Math.round(distM(base, f)), st: type === '매점' ? storeStatus(f, hour) : { tags: [], closed: false } }))
+             .filter(x => !x.st.closed)
+             .sort((a, b) => a.d - b.d);
+  const within = list.filter(x => x.d <= RADIUS).slice(0, 3);
+  if (within.length) return { items: within, none: false };
+  return { items: list.slice(0, 1), none: true };
+}
+
+const shortLoc = loc => loc.replace(/\(.*?\)/g, '').trim();
+const facTitle = f => `${shortLoc(f.loc)} ${f.type === '매점' ? f.sub : f.type}`;
+const facDetail = f => f.detail || shortLoc(f.loc);
+
+function nearestVenue(p) {
+  return VENUES.filter(v => v.id !== 'V04').map(v => ({ v, d: distM(p, v) })).sort((a, b) => a.d - b.d)[0];
+}
+function nearestParking(p) {
+  return PARKING.map(k => ({ k, d: Math.round(distM(p, k)) })).sort((a, b) => a.d - b.d)[0];
+}
+
+// 주차 혼잡 가능성 — 과거 기록(주차장·주말 여부·시간대) 평균 + 그날 근처 공연이 있으면 오후·저녁은 '높음'으로 올림
+function crowdLevel(parkId, iso, t, eventNearby) {
+  if (FEW_RECORDS.includes(parkId)) return { level: '기록 부족', dark: false };
+  const w = describeDate(iso).weekend ? 'we' : 'wd';
+  const h = hourOf(t);
+  const band = h === null ? 'all' : h < 12 ? 'am' : h < 17 ? 'pm' : 'eve';
+  const pick = k => (CROWD[k] && CROWD[k][1] >= 3 ? CROWD[k][0] : null);
+  let score = pick(`${parkId}|${w}|${band}`) ?? pick(`${parkId}|${w}|all`) ?? pick(`ALL|${w}|${band}`);
+  if (score === null) return { level: '기록 없음', dark: false };
+  if (eventNearby && band !== 'am') score = Math.max(score, 2.4);
+  const level = score >= 2.3 ? '높음' : score >= 1.7 ? '보통' : '낮음';
+  return { level, dark: level === '높음' };
+}
+
+const eventsOn = iso => EVENTS.filter(e => e.start <= iso && iso <= e.end);
+
+// 공연 시간 문구에서 그날 회차만 뽑는다 (① 요일 다음 시간 → ② 날짜 다음 시간 → ③ 원문)
+const TIME_RE = '(?:(?:오전|오후)\\s*\\d{1,2}시(?:\\s*\\d{1,2}분)?|\\d{1,2}:\\d{2}|\\d{1,2}(?::\\d{2})?\\s*(?:PM|AM)|\\d{1,2}시(?:\\s*\\d{1,2}분)?)(?:\\s*,\\s*\\d{1,2}시(?:\\s*\\d{1,2}분)?)?';
+function eventTimeFor(ev, iso) {
+  const d = new Date(iso + 'T00:00:00');
+  const m = d.getMonth() + 1, day = d.getDate(), w = DAY[d.getDay()];
+  let r = ev.time.match(new RegExp(`(?:^|[\\s/(])[월화수목금토일]*${w}[월화수목금토일]*(?:요일)?\\)?\\s+(${TIME_RE})`));
+  if (r) return r[1];
+  r = ev.time.match(new RegExp(`(?:${m}월\\s*${day}일|\\.${m}\\.${day}\\.)[^/]{0,12}?(${TIME_RE})`));
+  if (r) return r[1];
+  return ev.time;
+}
+
+// 현재 상태로 결과 전체를 계산 — 결과 화면과 챗봇이 같은 함수를 씀
+function computeResult(s = state) {
+  const hour = hourOf(s.time);
+  let base, baseName, refVenue, event = null, parking;
+  if (s.mode === 'A') {
+    refVenue = venueById(s.venueId);
+    base = refVenue; baseName = refVenue.name;
+    event = s.eventId ? EVENTS.find(e => e.id === s.eventId) : null;
+    parking = { k: parkById(refVenue.parking), d: Math.round(distM(base, parkById(refVenue.parking))) };
+  } else {
+    base = s.point; baseName = s.point.name;
+    refVenue = nearestVenue(base).v;
+    parking = nearestParking(base);
+  }
+  const todays = eventsOn(s.date);
+  const eventNearby = !!event || todays.some(e => venueById(e.venue).parking === parking.k.id);
+  const facilities = {};
+  for (const t of TYPES) facilities[t] = findNearby(base, t, { hour, includeInside: s.includeInside && t === '화장실' });
+  return {
+    base, baseName, refVenue, event, hour,
+    notice: timeNotice(s.time),
+    facilities,
+    parking: { ...parking, crowd: crowdLevel(parking.k.id, s.date, s.time, eventNearby) },
+  };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 약도 — 위경도를 SVG 좌표로 바꿔 그림 (경도:위도 거리비 ≈ 1:1.26)
+   ══════════════════════════════════════════════════════════════ */
+const MAP = { lng0: 127.1135, lat0: 37.5255, k: 42105, ratio: 1.259, w: 800, h: 730 };
+const toXY = (lat, lng) => [(lng - MAP.lng0) * MAP.k, (MAP.lat0 - lat) * MAP.k * MAP.ratio];
+const toLatLng = (x, y) => ({ lng: x / MAP.k + MAP.lng0, lat: MAP.lat0 - y / (MAP.k * MAP.ratio) });
+const M_PER_UNIT = 1 / (MAP.k * MAP.ratio) * 111000;  // SVG 1단위가 몇 m인지(세로 기준)
+const pts = arr => arr.map(([la, ln]) => toXY(la, ln).map(n => n.toFixed(0)).join(',')).join(' ');
+
+const PARK_OUTLINE = [[37.5240,127.1150],[37.5252,127.1215],[37.5250,127.1262],[37.5232,127.1305],[37.5180,127.1314],[37.5132,127.1296],[37.5121,127.1255],[37.5128,127.1205],[37.5150,127.1168],[37.5178,127.1148],[37.5205,127.1140]];
+const TOSEONG = [[37.5212,127.1180],[37.5214,127.1225],[37.5190,127.1236],[37.5172,127.1222],[37.5178,127.1190]];
+const MOAT = [[37.5205,127.1168],[37.5218,127.1185],[37.5222,127.1210],[37.5214,127.1232],[37.5196,127.1240],[37.5180,127.1232]];
+const AREA_LABELS = [['몽촌토성',37.5196,127.1205],['88호수',37.5216,127.1249],['평화의광장',37.5170,127.1162],['장미광장',37.5130,127.1272]];
+const LABEL_OFFSET = { V01: [19, 4, 'start'], V02: [12, 20, 'start'], V05: [-12, 4, 'end'], V07: [12, -6, 'start'] };
+
+function insidePark({ lat, lng }) {        // 점이 공원 외곽선 안에 있는지 (ray casting)
+  let inside = false;
+  for (let i = 0, j = PARK_OUTLINE.length - 1; i < PARK_OUTLINE.length; j = i++) {
+    const [yi, xi] = PARK_OUTLINE[i], [yj, xj] = PARK_OUTLINE[j];
+    if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+// 시설 표지판 — 종류마다 색 + 그림 아이콘 (안내 표지판처럼 한눈에 구분)
+const SIGN = {
+  화장실: { color: '#0b8a5f', icon: '<circle cx="6.6" cy="4.6" r="1.8"/><path d="M4.9 7.2h3.4v5.3H7.5v4.3H5.7v-4.3h-.8z"/><circle cx="13.4" cy="4.6" r="1.8"/><path d="M13.4 7.1 16 12.8h-1.6v4h-2v-4h-1.6z"/><rect x="9.6" y="3.4" width=".8" height="13.4"/>' },
+  매점:   { color: '#e0700b', icon: '<path d="M4.6 7.6h10.8l-1 9H5.6z"/><path d="M7.4 7.6V6.2a2.6 2.6 0 0 1 5.2 0v1.4" fill="none" stroke="#fff" stroke-width="1.6"/>' },
+  음수대: { color: '#1490d6', icon: '<path d="M10 3.2S4.9 9.3 4.9 12.4a5.1 5.1 0 0 0 10.2 0C15.1 9.3 10 3.2 10 3.2z"/>' },
+  자판기: { color: '#7a4cc2', icon: '<rect x="5.2" y="3.2" width="9.6" height="13.6" rx="1"/><rect x="6.8" y="4.8" width="4.4" height="6.4" fill="VAR"/><rect x="12.1" y="5.6" width="1.3" height="3.2" fill="VAR"/><rect x="6.8" y="12.6" width="6.4" height="2" fill="VAR"/>' },
+  주차:   { color: '#1e4fd1', icon: '<text x="10" y="15.2" font-size="14" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">P</text>' },
+};
+// 표지판 모양 SVG 조각: (cx, cy) 중심, size 한 변
+function signTile(type, cx, cy, size, ring = false) {
+  const { color, icon } = SIGN[type], k = size / 20;
+  return `<rect class="shape" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" rx="${size * .22}" fill="${color}" stroke="${ring ? '#1a1a1a' : '#fff'}" stroke-width="${ring ? 2.5 : 1.5}"/>`
+    + `<g transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${k})" fill="#fff">${icon.replace(/VAR/g, color)}</g>`;
+}
+// 지도 위 표지판: 아이콘판 + 아래 꼬리 + 실제 위치 점
+function signPin(type, x, y, size = 24, ring = false, tx = x, ty = y - size / 2 - 6) {
+  const c = SIGN[type].color;
+  return `<line x1="${tx}" y1="${ty + size / 2}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="2"/>`
+    + `<circle cx="${x}" cy="${y}" r="2.6" fill="${c}" stroke="#fff" stroke-width="1"/>`
+    + signTile(type, tx, ty, size, ring);
+}
+// 표지판끼리 겹치면 옆으로 비켜 놓는다 (실제 위치는 꼬리 끝 점)
+function layoutSigns(items, size = 24, avoid = []) {
+  const placed = avoid.map(a => toXY(a.lat, a.lng)), gap = size + 4;
+  const cand = [[0, 0], [gap, 0], [-gap, 0], [gap, -gap], [-gap, -gap], [0, -gap], [2 * gap, 0], [-2 * gap, 0], [2 * gap, -gap], [-2 * gap, -gap]];
+  return items.map(it => {
+    const [x, y] = toXY(it.lat, it.lng), base = [x, y - size / 2 - 6];
+    let pos = base;
+    for (const [dx, dy] of cand) {
+      const p = [base[0] + dx, base[1] + dy];
+      if (placed.every(q => Math.abs(q[0] - p[0]) >= gap - 2 || Math.abs(q[1] - p[1]) >= gap - 2)) { pos = p; break; }
+    }
+    placed.push(pos);
+    return { ...it, x, y, tx: pos[0], ty: pos[1] };
+  });
+}
+const MARKER = Object.fromEntries(['화장실', '매점', '음수대', '자판기'].map(t => [t, (x, y) => signPin(t, x, y)]));
+const LEGEND_ICON = Object.fromEntries(Object.keys(SIGN).map(t => [t, `<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="flex:none">${signTile(t, 10, 10, 19)}</svg>`]));
+const parkMark = (x, y, dark, tx, ty) => signPin('주차', x, y, 24, dark, tx, ty);
+
+/* opts: activeVenues(공연 있는 곳만 진하게), onVenueClick, faint(전체 시설 회색 점),
+         markers([{id,type,lat,lng}]), parkings([{id,lat,lng,dark}]), base({lat,lng,label}), radius(m), viewBox */
+function drawParkMap(svg, opts = {}) {
+  const { activeVenues = null, onVenueClick = null, faint = false, markers = [], parkings = [], base = null, radius = 0, viewBox = null } = opts;
+  svg.setAttribute('viewBox', viewBox || `0 0 ${MAP.w} ${MAP.h}`);
+  const [lx, ly] = toXY(37.5212, 127.1249);
+  let s = `<polygon points="${pts(PARK_OUTLINE)}" fill="#f6f6f4" stroke="#1a1a1a" stroke-width="1.5"/>`;
+  s += `<polygon points="${pts(TOSEONG)}" fill="#ececea"/>`;
+  s += `<polyline points="${pts(MOAT)}" fill="none" stroke="#c9c9c6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="${lx}" cy="${ly}" rx="42" ry="20" fill="#dcdcd9"/>`;
+  for (const [n, la, ln] of AREA_LABELS) { const [x, y] = toXY(la, ln); s += `<text x="${x}" y="${y}" font-size="13" fill="#6b6b6b" text-anchor="middle">${n}</text>`; }
+  if (faint) {
+    const shown = new Set(markers.map(m => m.id));
+    for (const f of fac) if (f.use === '공용' && !shown.has(f.id)) { const [x, y] = toXY(f.lat, f.lng); s += `<circle cx="${x}" cy="${y}" r="3" fill="${SIGN[f.type].color}" opacity=".3"/>`; }
+  }
+  for (const v of VENUES) {
+    if (v.id === 'V04') continue;          // 올림픽홀과 같은 위치
+    const on = !activeVenues || activeVenues.includes(v.id);
+    const [x, y] = toXY(v.lat, v.lng);
+    const stroke = on ? '#1a1a1a' : '#9a9a97';
+    s += `<g data-venue="${v.id}" class="${on ? '' : 'dim'}">`;
+    s += v.id === 'V01'
+      ? `<circle class="shape" cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${stroke}" stroke-width="1.5"/>`
+      : `<rect class="shape" x="${x - 8}" y="${y - 5.5}" width="16" height="11" fill="#fff" stroke="${stroke}" stroke-width="1.5"/>`;
+    const [dx, dy, anchor] = LABEL_OFFSET[v.id] || [12, 4, 'start'];
+    s += `<text x="${x + dx}" y="${y + dy}" font-size="12" font-weight="${on ? 600 : 400}" fill="${on ? '#1a1a1a' : '#8a8a87'}" text-anchor="${anchor}">${esc(v.name)}</text></g>`;
+  }
+  const laid = layoutSigns([...parkings.map(p => ({ ...p, kind: 'park' })), ...markers.map(m => ({ ...m, kind: 'fac' }))], 24, base ? [base] : []);
+  if (base && radius) {
+    const [bx, by] = toXY(base.lat, base.lng), r = radius / M_PER_UNIT;
+    s += `<circle cx="${bx}" cy="${by}" r="${r}" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="4 4"/>`;
+    s += `<text x="${bx}" y="${by + r + 14}" font-size="11" fill="#6b6b6b" text-anchor="middle">${radius}m</text>`;
+  }
+  for (const m of laid) {
+    const pin = m.kind === 'park' ? parkMark(m.x, m.y, m.dark, m.tx, m.ty) : signPin(m.type, m.x, m.y, 24, false, m.tx, m.ty);
+    s += `<g class="mk" ${m.kind === 'park' ? `data-park="${m.id}"` : `data-fac="${m.id}"`}>${pin}<rect x="${m.tx - 14}" y="${m.ty - 14}" width="28" height="28" fill="transparent"/></g>`;
+  }
+  if (markers.length || parkings.length) for (const v of VENUES) {   // 공연장 이름은 표지판 위에 한 번 더 (흰 테두리)
+    if (v.id === 'V04') continue;
+    const [x, y] = toXY(v.lat, v.lng), [dx, dy, anchor] = LABEL_OFFSET[v.id] || [12, 4, 'start'];
+    s += `<text x="${x + dx}" y="${y + dy}" font-size="12" font-weight="600" fill="#1a1a1a" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="${anchor}" pointer-events="none">${esc(v.name)}</text>`;
+  }
+  if (base) {
+    const [bx, by] = toXY(base.lat, base.lng);
+    s += `<circle cx="${bx}" cy="${by}" r="7" fill="#1a1a1a" stroke="#fff" stroke-width="3"/>`;
+    if (base.label) {
+      const w = base.label.length * 13 + 16;
+      s += `<rect x="${bx - w / 2}" y="${by - 38}" width="${w}" height="22" rx="3" fill="#1a1a1a"/><text x="${bx}" y="${by - 23}" font-size="12" fill="#fff" text-anchor="middle">${esc(base.label)}</text>`;
+    }
+  }
+  svg.innerHTML = s;
+  svg.onclick = onVenueClick ? e => { const g = e.target.closest('[data-venue]'); if (g && !g.classList.contains('dim')) onVenueClick(g.dataset.venue); } : svg.onclick;
+}
+
+// 보여줄 점들이 모두 들어가도록 확대 영역을 계산 (지도 비율 유지)
+function fitViewBox(points, padU = 70, minW = 520) {
+  const xy = points.map(p => toXY(p.lat, p.lng));
+  let x0 = Math.min(...xy.map(p => p[0])) - padU, x1 = Math.max(...xy.map(p => p[0])) + padU;
+  let y0 = Math.min(...xy.map(p => p[1])) - padU, y1 = Math.max(...xy.map(p => p[1])) + padU;
+  const ar = MAP.w / MAP.h;
+  let w = Math.max(x1 - x0, minW), h = Math.max(y1 - y0, minW / ar);
+  if (w / h > ar) h = w / ar; else w = h * ar;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return [cx - w / 2, cy - h / 2, w, h];
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. 화면 전환
+   ══════════════════════════════════════════════════════════════ */
+const VIEWS = { home: 'view-home', A: 'view-a', B: 'view-b', result: 'view-result' };
+function show(view) {
+  state.view = view;
+  for (const id of Object.values(VIEWS)) $(id).classList.add('hidden');
+  $(VIEWS[view]).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+// 날짜·시간은 모든 화면이 공유 — 한 곳에서 바꾸면 전부 맞춘다
+function setDate(v) { if (v) state.date = v; for (const id of ['dateInput', 'aDate', 'bDate', 'rDate']) $(id).value = state.date; }
+function setTime(v) {
+  state.time = v || '';
+  for (const id of ['timeInput', 'aTime', 'bTime', 'rTime']) $(id).value = state.time;
+  const msg = timeNotice(state.time);
+  for (const id of ['homeNotice', 'aNotice', 'bNotice']) { $(id).textContent = msg; $(id).classList.toggle('hidden', !msg); }
+}
+
+/* ── ① 시작 ── */
+function onHomeDate() {
+  setDate($('dateInput').value);
+  $('dateField').classList.remove('invalid');
+  $('dateMsg').textContent = state.date ? (describeDate(state.date).weekend ? '주말 · 방문객이 많은 편이에요' : '평일') : '';
+}
+function selectMode(mode) {
+  if (!state.date) {
+    $('dateField').classList.add('invalid');
+    $('dateMsg').textContent = '방문 날짜를 먼저 선택해 주세요';
+    $('dateInput').focus();
+    return;
+  }
+  state.mode = mode;
+  if (mode === 'A') { renderA(); show('A'); } else { renderB(); show('B'); }
+}
+
+/* ── ② A모드 ── */
+function renderA() {
+  const { label } = describeDate(state.date);
+  const list = eventsOn(state.date);
+  $('aListTitle').innerHTML = `${label} 공연 <span>${list.length}건</span>`;
+  $('aEvents').innerHTML = list.map(ev => {
+    const when = eventTimeFor(ev, state.date), long = when.length > 12;
+    const meta = venueById(ev.venue).name + (long ? ' · ' + when : '') + (ev.run ? ' · ' + ev.run : '');
+    return `<li><button type="button" class="event" data-event="${ev.id}" data-v="${ev.venue}">
+      <span class="t">${esc(long ? '시간 확인' : when)}</span>
+      <span class="body"><span class="name">${esc(ev.name)}</span><span class="meta">${esc(meta)}</span></span>
+      <span class="go">선택 →</span></button></li>`;
+  }).join('');
+  $('aEvents').querySelectorAll('.event').forEach(b => {
+    b.onclick = () => pickEvent(b.dataset.event);
+    b.onmouseenter = () => hoverVenue(b.dataset.v, true);
+    b.onmouseleave = () => hoverVenue(b.dataset.v, false);
+  });
+  const none = list.length === 0;
+  $('aEmpty').classList.toggle('hidden', !none);
+  $('aMapCaption').textContent = none ? '공연이 없는 날이라 모든 공연장을 고를 수 있어요.' : '지도의 공연장을 눌러도 선택할 수 있어요. 공연이 있는 공연장만 누를 수 있어요.';
+  drawParkMap($('aMap'), { activeVenues: none ? null : [...new Set(list.map(e => e.venue))], onVenueClick: id => onMapVenue(id, list) });
+}
+function hoverVenue(id, on) { const g = $('aMap').querySelector(`[data-venue="${id}"]`); if (g) g.classList.toggle('is-hover', on); }
+function onMapVenue(id, list) {          // 공연 1개면 바로 선택, 여러 개면 목록에서 고르게, 없는 날이면 공연장으로
+  const evs = list.filter(e => e.venue === id);
+  if (evs.length === 1) return pickEvent(evs[0].id);
+  if (evs.length > 1) return $('aEvents').querySelector(`[data-event="${evs[0].id}"]`).focus();
+  pickVenue(id);
+}
+function pickEvent(id) { state.mode = 'A'; state.eventId = id; state.venueId = EVENTS.find(e => e.id === id).venue; openResult(); }
+function pickVenue(id) { state.mode = 'A'; state.eventId = null; state.venueId = id; openResult(); }
+
+/* ── ③ B모드 ── */
+let toastTimer = null;
+function renderB() {
+  const q = $('bSearch').value.trim().replace(/\s/g, '');
+  const all = [...PLACES.map(p => ({ ...p, kind: 'place' })), ...VENUES.filter(v => v.id !== 'V04' && !PLACES.some(p => p.name === v.name)).map(v => ({ name: v.name, lat: v.lat, lng: v.lng, kind: 'venue' }))];
+  const list = q ? all.filter(p => p.name.replace(/\s/g, '').includes(q)) : all.filter(p => p.kind === 'place');
+  $('bPlaces').innerHTML = list.length
+    ? list.map(p => `<button type="button" class="chip${state.point && state.point.name === p.name ? ' on' : ''}" data-name="${esc(p.name)}">${esc(p.name)}</button>`).join('')
+    : '<span class="help">일치하는 장소가 없어요. 지도에서 직접 눌러 주세요.</span>';
+  $('bPlaces').querySelectorAll('.chip').forEach(b => (b.onclick = () => { const p = all.find(x => x.name === b.dataset.name); setPoint({ lat: p.lat, lng: p.lng, name: p.name }); }));
+  drawParkMap($('bMap'), { base: state.point ? { ...state.point, label: '선택한 위치' } : null });
+  if (state.point) {
+    const nv = nearestVenue(state.point);
+    $('bPickedName').textContent = state.point.name;
+    $('bPickedDesc').textContent = `가까운 공연장 ${nv.v.name}(약 ${Math.round(nv.d)}m) 기준으로 출입문·지하철 출구를 안내해요.`;
+    $('bGo').disabled = false;
+  } else {
+    $('bPickedName').textContent = '아직 고르지 않았어요';
+    $('bPickedDesc').textContent = '지도에서 위치를 누르거나 위에서 장소를 골라 주세요.';
+    $('bGo').disabled = true;
+  }
+}
+function setPoint(p) { state.point = p; renderB(); }
+function onBMapClick(e) {
+  const svg = $('bMap'), pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const { x, y } = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const ll = toLatLng(x, y);
+  if (!insidePark(ll)) {
+    $('bToast').classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('bToast').classList.add('hidden'), 2200);
+    return;
+  }
+  const near = PLACES.map(p => ({ p, d: distM(ll, p) })).sort((a, b) => a.d - b.d)[0];
+  setPoint({ ...ll, name: near.d < 150 ? `${near.p.name} 부근` : '선택한 위치' });
+}
+
+/* ── ④ 결과 ── */
+function openResult() { state.selected = null; renderResult(); show('result'); openChat(true); }
+
+function renderResult() {
+  const r = computeResult();
+  const isA = state.mode === 'A';
+  $('rMode').textContent = isA ? '공연 관람' : '공원 방문';
+  $('rDate').value = state.date; $('rTime').value = state.time;
+  $('rBase').innerHTML = `<span>기준 </span>${esc(r.baseName)}`;
+  $('rChangeBase').textContent = isA ? '공연·공연장 바꾸기' : '위치 바꾸기';
+  $('rNotice').textContent = r.notice;
+  $('rNotice').classList.toggle('hidden', !r.notice);
+
+  // 지도
+  const showType = t => state.filter === '전체' || state.filter === t;
+  const markers = [];
+  for (const t of TYPES) if (showType(t)) for (const x of r.facilities[t].items) markers.push({ id: x.f.id, type: t, lat: x.f.lat, lng: x.f.lng });
+  const parkings = state.filter === '주차'
+    ? PARKING.map(k => ({ ...k, dark: k.id === r.parking.k.id }))
+    : state.filter === '전체' ? [{ ...r.parking.k, dark: true }] : [];
+  const fitPts = [r.base, ...markers, ...(state.filter === '주차' ? [r.parking.k] : parkings)];
+  const vb = fitViewBox(fitPts);
+  drawParkMap($('rMap'), { faint: true, markers, parkings, base: { ...r.base, label: '' }, radius: RADIUS, viewBox: vb.join(' ') });
+  $('rMapBox').style.aspectRatio = `${vb[2]} / ${vb[3]}`;
+  $('rMap').dataset.vb = vb.join(',');
+  $('rMap').onclick = e => {
+    const g = e.target.closest('.mk');
+    if (!g) return hideTip();
+    if (g.dataset.fac) selectFacility(g.dataset.fac, false);
+    if (g.dataset.park) showParkTip(r.parking.k.id === g.dataset.park ? r.parking : { k: parkById(g.dataset.park), d: Math.round(distM(r.base, parkById(g.dataset.park))) });
+  };
+  $('rLegend').innerHTML = [...TYPES, '주차'].map(t => `<span>${LEGEND_ICON[t]}${t === '주차' ? '주차장' : t}</span>`).join('')
+    + '<span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/></svg>반경 300m</span>';
+
+  // 패널
+  let h = '';
+  if (isA && r.event) {
+    h += `<div class="card"><span class="k">관람 공연</span><span class="name">${esc(r.event.name)}</span>
+      <span class="meta">${esc(describeDate(state.date).label)} ${esc(eventTimeFor(r.event, state.date))} · ${esc(r.refVenue.name)}${r.event.run ? ' · ' + esc(r.event.run) : ''}</span>
+      ${r.event.link ? `<a href="${esc(r.event.link)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:500">예매 페이지 열기 ↗</a>` : ''}</div>`;
+  } else if (isA) {
+    h += `<div class="card"><span class="k">기준 공연장</span><span class="name">${esc(r.refVenue.name)}</span><span class="meta">선택한 날짜에 등록된 공연이 없거나 공연장을 직접 골랐어요.</span></div>`;
+  } else {
+    h += `<div class="card"><span class="k">기준 위치</span><span class="name">${esc(r.baseName)}</span><span class="meta">가까운 공연장 ${esc(r.refVenue.name)} · 약 ${Math.round(distM(r.base, r.refVenue))}m</span></div>`;
+  }
+  h += `<div class="typechips" role="group" aria-label="시설 종류">${['전체', ...TYPES, '주차'].map(t => `<button type="button" class="chip${state.filter === t ? ' on' : ''}" data-filter="${t}">${t === '전체' ? '' : LEGEND_ICON[t]}${t}</button>`).join('')}</div>`;
+  h += `<p class="help" style="padding:0 10px 6px">${esc(r.baseName)}에서 반경 300m · 직선거리${state.includeInside ? ' · 공연장 내부 화장실 포함' : ' · 공연장 내부 화장실 제외'}</p>`;
+
+  for (const t of TYPES) {
+    if (!showType(t)) continue;
+    const res = r.facilities[t];
+    h += `<section class="sec"><h3>${LEGEND_ICON[t]}${t}<span class="r">${res.none ? '300m 밖' : res.items.length + '곳'}</span></h3>`;
+    if (!res.items.length) h += `<p class="none">이 시간에 운영 중인 곳이 데이터에 없어요.</p>`;
+    else {
+      if (res.none) h += `<p class="none">반경 300m 안에 없음 · 가장 가까운 곳</p>`;
+      h += '<ul>' + res.items.map(x => `<li><button type="button" class="row${state.selected === x.f.id ? ' sel' : ''}" data-fac="${x.f.id}">
+        <span class="main"><span class="t">${esc(facTitle(x.f))}</span>
+        <span class="d">${esc(facDetail(x.f))}${x.f.use !== '공용' ? ' <span class="badge">공연장 내부</span>' : ''}${x.st.tags.map(g => ` <span class="badge">${esc(g)}</span>`).join('')}</span></span><span class="dist">${x.d}m</span></button></li>`).join('') + '</ul>';
+    }
+    if (t === '화장실' && isA && r.event) h += `<p class="note">${RULES.womenToilet}</p>`;
+    if (t === '매점' && r.hour === null) h += `<p class="note">시간을 입력하면 운영 중인 매점만 보여드려요.</p>`;
+    h += '</section>';
+  }
+  if (showType('주차')) {
+    const p = r.parking, c = p.crowd;
+    const startH = r.event ? eventStartHour(r.event, state.date) : null;
+    h += `<section class="sec"><h3>${LEGEND_ICON['주차']}가까운 주차장</h3>
+      <div class="park-head"><span><span class="n" style="display:block">${esc(p.k.name)}</span><span class="s">${esc(p.k.desc)} · 약 ${p.d}m</span></span>
+      <span class="crowd"><span class="badge${c.dark ? ' dark' : ''}">혼잡 가능성 ${esc(c.level)}</span><small>과거 기록 기반 참고용</small></span></div>
+      <dl class="dl"><dt>요금</dt><dd>${RULES.fee} (후불제)</dd>
+      <dt>권장</dt><dd>${startH !== null ? `공연 시작 1시간 전(${pad(startH - 1)}시)까지 도착` : '공연이 있는 날은 1시간 여유 있게 도착'}</dd>
+      <dt>차량 출입</dt><dd>${pad(RULES.carOpen)}:00–${RULES.carClose}:00</dd></dl>
+      <p class="note">혼잡 가능성은 같은 요일 유형·시간대의 과거 기록과 그날 공연 여부로 판단한 참고값이에요. 실시간 주차 현황은 아니에요.</p></section>`;
+  }
+  const gateLead = isA ? '' : `가까운 공연장 ${esc(r.refVenue.name)} 기준 → `;
+  h += `<section class="sec"><h3>출입문 · 지하철</h3><dl class="dl">
+    <dt>가까운 출입문</dt><dd>${gateLead}${esc(r.refVenue.gate)}</dd><dt>지하철</dt><dd>${esc(r.refVenue.subway)}</dd></dl></section>`;
+  h += `<section class="sec"><h3>분실물 문의</h3><dl class="dl" style="grid-template-columns:1fr auto">
+    ${RULES.lostFound.map(([n, t]) => `<dt style="color:var(--ink-2)">${n}</dt><dd style="font-family:var(--mono)">${t}</dd>`).join('')}</dl></section>`;
+  $('rPanel').innerHTML = h;
+  $('rPanel').querySelectorAll('[data-filter]').forEach(b => (b.onclick = () => { state.filter = b.dataset.filter; state.selected = null; hideTip(); renderResult(); }));
+  $('rPanel').querySelectorAll('.row').forEach(b => (b.onclick = () => selectFacility(b.dataset.fac, true)));
+  if (state.selected) selectFacility(state.selected, false, true);
+}
+
+function eventStartHour(ev, iso) {          // "오후 6시"·"6PM"·"18:00" → 18
+  const t = eventTimeFor(ev, iso);
+  let m = t.match(/(오전|오후)?\s*(\d{1,2})(?::\d{2})?\s*(시|PM|AM)?/);
+  if (!m) return null;
+  let h = Number(m[2]);
+  if ((m[1] === '오후' || m[3] === 'PM') && h < 12) h += 12;
+  return h;
+}
+
+// 지도 위 좌표를 지도 상자 기준 %로 바꿔 말풍선 위치를 잡는다
+function tipAt(lat, lng, html) {
+  const [vx, vy, vw, vh] = $('rMap').dataset.vb.split(',').map(Number);
+  const [x, y] = toXY(lat, lng);
+  const tip = $('rTip');
+  tip.innerHTML = html;
+  tip.style.left = ((x - vx) / vw * 100) + '%';
+  tip.style.top = ((y - vy) / vh * 100) + '%';
+  tip.classList.remove('hidden');
+}
+function hideTip() { $('rTip').classList.add('hidden'); }
+function showParkTip(p) { tipAt(p.k.lat, p.k.lng, `<b>${esc(p.k.name)}</b> · ${esc(p.k.desc)} · 약 ${p.d}m`); }
+
+function selectFacility(id, fromList, silent = false) {
+  const r = computeResult();
+  const f = facById(id);
+  const x = r.facilities[f.type].items.find(i => i.f.id === id);
+  if (!x) return;
+  state.selected = id;
+  $('rPanel').querySelectorAll('.row').forEach(b => b.classList.toggle('sel', b.dataset.fac === id));
+  const status = f.type === '매점' && x.st.tags.length ? ` · ${x.st.tags.join(' · ')}` : '';
+  tipAt(f.lat, f.lng, `<b>${esc(facTitle(f))}</b> · ${esc(facDetail(f))} · 약 ${x.d}m${esc(status)}`);
+  const g = $('rMap').querySelector(`[data-fac="${id}"]`);
+  if (g && !silent) { g.classList.remove('blink'); void g.getBBox(); g.classList.add('blink'); }
+  if (!fromList) { const row = $('rPanel').querySelector(`.row[data-fac="${id}"]`); if (row && !silent) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. 챗봇 — 질문에서 날짜·시간·공연장·필요를 뽑고, 결과 화면과 같은 계산으로 답함
+   ══════════════════════════════════════════════════════════════ */
+const norm = s => s.toLowerCase().replace(/\s+/g, '');
+// dictionary.csv에 없던 표현 보충 (qa_demo 6번 "뭐 사 먹을 데") — 필요하면 CSV로 옮길 것
+const EXTRA_DICT = [['사먹', '필요', '매점'], ['사 먹', '필요', '매점'], ['먹을데', '필요', '매점'], ['먹을곳', '필요', '매점'], ['배고', '필요', '매점']];
+const DICT_SORTED = [...DICTIONARY, ...EXTRA_DICT].sort((a, b) => norm(b[0]).length - norm(a[0]).length);
+
+function parseQuestion(q) {
+  const n = norm(q);
+  const out = { venueId: null, needs: [], parkId: null, date: null, time: null, inside: false, mentionsVenueWord: false, placeName: null };
+  // 공연장: 긴 표현부터 맞춰서 '아트홀'이 'K-아트홀'을 가로채지 않게
+  let rest = n;
+  for (const [expr, kind, val] of DICT_SORTED) {
+    const e = norm(expr);
+    if (kind === '공연장' && !out.venueId && rest.includes(e)) { out.venueId = val; rest = rest.replace(e, '#'); }
+  }
+  for (const [expr, kind, val] of DICT_SORTED) {
+    if (kind === '필요' && n.includes(norm(expr)) && !out.needs.includes(val)) out.needs.push(val);
+  }
+  const pm = q.match(/\b(P\d{1,2}|S3)\b/i);
+  if (pm) out.parkId = pm[1].toUpperCase();
+  if (!out.venueId) {                       // 공연장이 아니면 B모드 장소 이름인지
+    const p = PLACES.find(p => n.includes(norm(p.name)));
+    if (p) out.placeName = p.name;
+  }
+  out.mentionsVenueWord = /공연장|경기장|아레나|홀|무대|돔|동\s*공연/.test(q);
+  out.inside = /들어가서|안에서|내부|안에\s*있|들어가면/.test(q);
+
+  // 날짜
+  const base = state.date || todayISO();
+  if (/오늘/.test(q)) out.date = todayISO();
+  else if (/내일/.test(q)) out.date = addDays(todayISO(), 1);
+  else if (/모레/.test(q)) out.date = addDays(todayISO(), 2);
+  let dm = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if (dm) { const y = Number(base.slice(0, 4)); out.date = `${y}-${pad(dm[1])}-${pad(dm[2])}`; }
+  const wm = q.match(/([월화수목금토일])요일/);
+  if (!out.date && wm) { const target = DAY.indexOf(wm[1]); let d = todayISO(); for (let i = 0; i < 7 && new Date(d + 'T00:00:00').getDay() !== target; i++) d = addDays(d, 1); out.date = d; }
+
+  // 시간 — "오후/저녁/밤 7시", "7시 반", "19:30", 접두어 없는 1~9시는 공연 맥락상 오후로 봄
+  const tm = q.match(/(오전|아침|새벽|오후|저녁|밤|낮)?\s*(\d{1,2})\s*시\s*(반|\d{1,2}\s*분)?/) || q.match(/(\d{1,2}):(\d{2})/);
+  if (tm) {
+    let h, m = 0;
+    if (q.match(/(\d{1,2}):(\d{2})/) && tm[0].includes(':')) { h = Number(tm[1]); m = Number(tm[2]); }
+    else {
+      const pre = tm[1]; h = Number(tm[2]);
+      if (tm[3]) m = tm[3] === '반' ? 30 : Number(tm[3].replace(/\D/g, ''));
+      if ((pre === '오후' || pre === '저녁' || (pre === '밤' && h !== 12) || pre === '낮') && h < 12) h += 12;
+      else if (pre === '밤' && h === 12) h = 0;
+      else if (!pre && h >= 1 && h <= 9) h += 12;
+    }
+    if (h <= 24) out.time = `${pad(h % 24)}:${pad(m)}`;
+  }
+  return out;
+}
+
+function answer(q) {
+  const p = parseQuestion(q);
+  const venueList = VENUES.map(v => v.name);
+  const B = { html: '', apply: null };
+
+  if (!p.needs.length && !p.venueId && !p.placeName) {
+    B.html = `<span>그 내용은 <b>데이터에 없음</b>이에요.</span><span class="sub">화장실·매점·음수대·자판기·주차·지하철·분실물을 공연장이나 장소와 함께 물어봐 주세요.</span>`;
+    return B;
+  }
+  if (!p.needs.length) p.needs = [...TYPES];        // 장소만 말하면 편의시설 전체
+
+  if (p.needs.length === 1 && p.needs[0] === '분실물') {
+    B.html = `<span>분실물은 안내센터로 문의해 주세요.</span>${table(['안내센터', '연락처'], RULES.lostFound)}<span class="sub">홈페이지 유실물센터에서도 확인할 수 있어요. (FAQ 18987)</span>`;
+    return B;
+  }
+
+  // 기준 정하기: 공연장 → 장소 → (공연장처럼 말했는데 못 찾으면 되묻기) → 지금 보고 있는 기준
+  let next = { ...state, date: p.date || state.date || todayISO(), time: p.time ?? state.time, includeInside: p.inside };
+  if (p.venueId) Object.assign(next, { mode: 'A', venueId: p.venueId, eventId: (eventsOn(next.date).find(e => e.venue === p.venueId) || {}).id || null });
+  else if (p.placeName) { const pl = PLACES.find(x => x.name === p.placeName); Object.assign(next, { mode: 'B', point: { lat: pl.lat, lng: pl.lng, name: pl.name } }); }
+  else if (p.mentionsVenueWord || !(state.mode === 'A' ? state.venueId : state.point)) {
+    B.html = `<span>어느 공연장인가요? 아래에서 골라 주세요.</span><div class="chips">${venueList.map(n => `<button type="button" class="chip" data-reask="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+    B.reask = q;
+    return B;
+  }
+
+  const r = computeResult(next);
+  const parts = [];
+  const dl = describeDate(next.date);
+  parts.push(`<span>${esc(dl.label)}${next.time ? ' ' + next.time : ''}, <b>${esc(r.baseName)}</b> 기준이에요.</span>`);
+  if (r.notice) parts.push(`<span class="notice" style="padding:8px 10px">${esc(r.notice)}</span>`);
+
+  for (const need of p.needs) {
+    if (TYPES.includes(need)) {
+      const res = r.facilities[need];
+      parts.push(`<h4>${need}${res.none ? ' · 반경 300m 안에 없음, 가장 가까운 곳' : ''}</h4>`);
+      if (!res.items.length) parts.push(`<span>이 시간에 운영 중인 ${need}은 데이터에 없음이에요.</span>`);
+      else parts.push(table(['위치', '거리', need === '매점' ? '상태' : '비고'], res.items.map(x => [
+        x.f.detail ? `${shortLoc(x.f.loc)} (${x.f.detail})` : shortLoc(x.f.loc), `${x.d}m`,
+        need === '매점' ? x.st.tags.join(' · ') || '-' : (x.f.use !== '공용' ? '공연장 내부 · ' + (x.f.memo || '') : '-')])));
+    } else if (need === '주차') {
+      const pk = p.parkId ? { k: parkById(p.parkId), d: Math.round(distM(r.base, parkById(p.parkId))) } : r.parking;
+      const crowd = pk.k ? crowdLevel(pk.k.id, next.date, next.time, !!r.event) : null;
+      parts.push(`<h4>주차</h4>`);
+      if (/자리|있을까|비어|여유/.test(q)) parts.push(`<span>실시간 주차 자리는 <b>데이터에 없음</b>이에요. 과거 기록 기반 혼잡 가능성만 참고로 알려드려요.</span>`);
+      parts.push(table(['항목', '내용'], [['가까운 주차장', `${pk.k.name} · 약 ${pk.d}m`], ['혼잡 가능성', `${crowd.level} (과거 기록 기반 참고용)`], ['요금', RULES.fee], ['권장', '공연 임박 시 1시간 여유 (FAQ 19020)']]));
+    } else if (need === '지하철') {
+      parts.push(`<h4>출입문 · 지하철</h4>`);
+      parts.push(table(['항목', '내용'], [['가까운 출입문', (next.mode === 'B' ? `${r.refVenue.name} 기준 ` : '') + r.refVenue.gate], ['지하철', r.refVenue.subway]]));
+    } else if (need === '분실물') {
+      parts.push(`<h4>분실물</h4>`); parts.push(table(['안내센터', '연락처'], RULES.lostFound));
+    }
+  }
+  parts.push(`<span class="sub">편의시설 데이터 2021년 기준, 직선거리. 지도에 표시했어요.</span>`);
+  B.html = parts.join('');
+  const firstType = p.needs.find(x => TYPES.includes(x) || x === '주차');
+  B.apply = () => {
+    Object.assign(state, next, { filter: p.needs.filter(x => TYPES.includes(x) || x === '주차').length === 1 ? firstType : '전체', selected: null });
+    setDate(state.date); setTime(state.time);
+    renderResult(); if (state.view !== 'result') show('result');
+    const first = firstType && TYPES.includes(firstType) && r.facilities[firstType].items[0];
+    if (first) selectFacility(first.f.id, false, true);
+  };
+  return B;
+}
+
+function table(head, rows) {
+  return `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function pushMsg(role, html) { chatHistory.push({ role, html }); renderChat(); }
+function renderChat() {
+  $('chatLog').innerHTML = chatHistory.map(m => m.role === 'u' ? `<div class="msg-u">${esc(m.html)}</div>` : `<div class="msg-b">${m.html}</div>`).join('');
+  $('chatLog').querySelectorAll('[data-reask]').forEach(b => (b.onclick = () => ask(`${b.dataset.reask} ${b.closest('.msg-b').dataset.q || lastQuestion}`)));
+  $('chatLog').scrollTop = $('chatLog').scrollHeight;
+}
+let lastQuestion = '';
+function ask(q) {
+  q = q.trim(); if (!q) return;
+  pushMsg('u', q);
+  const a = answer(q);
+  if (a.reask) lastQuestion = a.reask.replace(/공연장|경기장|아레나|무대/g, ''); else lastQuestion = q;
+  pushMsg('b', a.html);
+  if (a.apply) a.apply();
+}
+function openChat(onlyFirstTime = false) {
+  if (onlyFirstTime && openChat.done) return;
+  openChat.done = true;
+  $('chat').classList.remove('hidden'); document.body.classList.add('chat-open');
+  if (!chatHistory.length) pushMsg('b', '<span>날짜·시간·공연장(또는 장소)과 필요한 것을 함께 적으면 정확해요.</span><span class="sub">예: “내일 저녁 7시 KSPO DOME 근처 화장실”. 데이터에 없는 내용은 답하지 않아요.</span>');
+}
+function closeChat() { $('chat').classList.add('hidden'); document.body.classList.remove('chat-open'); }
+
+/* ══════════════════════════════════════════════════════════════
+   7. 시작
+   ══════════════════════════════════════════════════════════════ */
+function init() {
+  drawParkMap($('homeMap'));
+  $('dateInput').onchange = onHomeDate;
+  for (const id of ['aDate', 'bDate', 'rDate']) $(id).onchange = e => {
+    if (!e.target.value) { e.target.value = state.date; return; }      // 날짜는 비울 수 없음
+    setDate(e.target.value); onHomeDate(); rerender();
+  };
+  for (const id of ['timeInput', 'aTime', 'bTime', 'rTime']) $(id).onchange = e => { setTime(e.target.value); rerender(); };
+  document.querySelectorAll('.mode').forEach(b => (b.onclick = () => selectMode(b.dataset.mode)));
+  document.querySelectorAll('[data-go]').forEach(b => (b.onclick = () => show(b.dataset.go)));
+  $('brandBtn').onclick = () => show('home');
+  $('rChangeBase').onclick = () => { if (state.mode === 'A') { renderA(); show('A'); } else { renderB(); show('B'); } };
+
+  $('aVenueChips').innerHTML = VENUES.filter(v => v.id !== 'V04').map(v => `<button type="button" class="chip" data-v="${v.id}">${esc(v.name)}</button>`).join('');
+  $('aVenueChips').querySelectorAll('.chip').forEach(b => (b.onclick = () => pickVenue(b.dataset.v)));
+
+  $('bSearch').oninput = renderB;
+  $('bMap').addEventListener('click', onBMapClick);
+  $('bGo').onclick = () => { state.mode = 'B'; openResult(); };
+
+  $('lostList').innerHTML = RULES.lostFound.map(([n, t]) => `<dt>${n}</dt><dd style="font-family:var(--mono)">${t}</dd>`).join('');
+  $('lostBtn').onclick = () => $('lostDialog').showModal();
+
+  $('chatToggle').onclick = () => ($('chat').classList.contains('hidden') ? openChat() : closeChat());
+  $('chatClose').onclick = closeChat;
+  $('chatForm').onsubmit = e => { e.preventDefault(); ask($('chatInput').value); $('chatInput').value = ''; };
+  $('chatSuggest').innerHTML = ['가까운 화장실', '매점 열려 있어?', '주차장 어디가 가까워?', '지하철 출구', '분실물 문의'].map(t => `<button type="button" class="chip">${t}</button>`).join('');
+  $('chatSuggest').querySelectorAll('.chip').forEach(b => (b.onclick = () => ask(b.textContent)));
+}
+function rerender() {
+  if (state.view === 'A') renderA();
+  if (state.view === 'B') renderB();
+  if (state.view === 'result') renderResult();
+}
+init();
+</script>
+</body>
+</html>
